@@ -20,4 +20,4 @@
 
 ## `direct messages`
 
-## `action cable sockets`
+## `action cable sockets` (might be a column of socket ids/links in channels and dire message chats)
