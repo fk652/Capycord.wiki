@@ -1,4 +1,5 @@
 # Postgres Database Schema
+
 ## `users`
 
 ## `servers`
