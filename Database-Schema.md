@@ -34,6 +34,7 @@
 |  `creator_id` |   bigint  |        not null       |
 |  `server_id`  |   bigint  |        not null       |
 |     `type`    |   string  |        not null       |
+|    `socket`   |    ???    |        not null       |
 |  `created_at` |  datetime |        not null       |
 |  `updated_at` |  datetime |        not null       |
 
@@ -85,13 +86,35 @@
 
 ## `friends`
 
-## `direct_chats` (might be a different type of server/channel - type: direct)
+|  column name | data type |        details        |
+|:------------:|:---------:|:---------------------:|
+|     `id`     |   bigint  | not null, primary key |
+|   `user_id`  |   bigint  |        not null       |
+|  `friend_id` |   bigint  |        not null       |
+| `created_at` |  datetime |        not null       |
+| `updated_at` |  datetime |        not null       |
 
-## `direct_chat_members` (might be a different type of server members - type: direct)
+## `direct_chats` (might become a column of server/channel - type: direct)
 
-## `direct_chat_messages` (might be a different type of messages - type: direct)
+|  column name | data type |        details        |
+|:------------:|:---------:|:---------------------:|
+|     `id`     |   bigint  | not null, primary key |
+|  `user1_id`  |   bigint  |   not null, indexed   |
+|  `user2_id`  |   bigint  |   not null, indexed   |
+|   `socket`   |    ???    |        not null       |
+| `created_at` |  datetime |        not null       |
+| `updated_at` |  datetime |        not null       |
 
-## `action cable sockets` (might be a column of socket ids/links in channels and direct message chats)
+## `direct_chat_messages` (might become a column of messages - type: direct)
+
+|    column name   | data type |        details        |
+|:----------------:|:---------:|:---------------------:|
+|       `id`       |   bigint  | not null, primary key |
+| `direct_chat_id` |   bigint  |        not null       |
+|    `author_id`   |   bigint  |        not null       |
+|     `message`    |   string  |        not null       |
+|   `created_at`   |  datetime |        not null       |
+|   `updated_at`   |  datetime |        not null       |
 
 ## `custom_emotes` (bonus)
 
