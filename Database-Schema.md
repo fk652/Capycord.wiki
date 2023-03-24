@@ -13,6 +13,16 @@
 |     `created_at`    |  datetime |          not null         |
 |     `updated_at`    |  datetime |          not null         |
 
+* index on username, unique: true
+* index on email, unique: true
+* index on session_token, unique: true
+* has_many servers
+* has_many messages
+* has_many message_reactions
+* has_many direct_messages
+* has_many direct_messages
+* belongs_to server
+
 ## `servers`
 
 |  column name  | data type |        details        |
@@ -23,6 +33,12 @@
 |   `owner_id`  |   bigint  |        not null       |
 |  `created_at` |  datetime |        not null       |
 |  `updated_at` |  datetime |        not null       |
+
+* `owner_id` references `users`
+* has_many members
+* has_many moderators
+* has_many channels
+* belongs_to owner
 
 ## `channels`
 
@@ -38,6 +54,12 @@
 |  `created_at` |  datetime |        not null       |
 |  `updated_at` |  datetime |        not null       |
 
+* `creator_id` references `users`
+* `server_id` references `servers`
+* has_many messages
+* belongs_to server
+* belongs_to creator
+
 ## `messages`
 
 |  column name | data type |        details        |
@@ -45,11 +67,17 @@
 |     `id`     |   bigint  | not null, primary key |
 |    `name`    |   string  |        not null       |
 |   `message`  |   string  |        not null       |
-| `creator_id` |   bigint  |        not null       |
+|  `author_id` |   bigint  |        not null       |
 | `channel_id` |   bigint  |        not null       |
 |   `status`   |   string  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
+
+* `author_id` references `users`
+* `channel_id` references `channels`
+* has_many reactions
+* belongs_to channel
+* belongs_to author
 
 ## `message_reactions`
 
@@ -62,6 +90,11 @@
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
+* `message_id` references `messages`
+* `reactor_id` references `users`
+* belongs_to message
+* belongs_to reactor
+
 ## `server_managers`
 
 |   column name  | data type |        details        |
@@ -72,6 +105,9 @@
 |   `position`   |   string  |        not null       |
 |  `created_at`  |  datetime |        not null       |
 |  `updated_at`  |  datetime |        not null       |
+
+* `server_id` references `servers`
+* `moderator_id` references `users`
 
 ## `server_members`
 
@@ -84,15 +120,22 @@
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
+* `server_id` references `servers`
+* `member_id` references `users`
+
 ## `friends`
 
 |  column name | data type |        details        |
 |:------------:|:---------:|:---------------------:|
 |     `id`     |   bigint  | not null, primary key |
-|   `user_id`  |   bigint  |        not null       |
-|  `friend_id` |   bigint  |        not null       |
+|   `user1_id` |   bigint  |   not null, indexed   |
+|   `user2_id` |   bigint  |   not null, indexed   |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
+
+* `user1_id` references `users`
+* `user2_id` references `users`
+* index on [:user1_id, :user2_id], unique: true
 
 ## `direct_chats` (might become a column of server/channel - type: direct)
 
@@ -105,6 +148,10 @@
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
+* `user1_id` references `users`
+* `user2_id` references `users`
+* index on [:user1_id, :user2_id], unique: true
+
 ## `direct_chat_messages` (might become a column of messages - type: direct)
 
 |    column name   | data type |        details        |
@@ -115,6 +162,9 @@
 |     `message`    |   string  |        not null       |
 |   `created_at`   |  datetime |        not null       |
 |   `updated_at`   |  datetime |        not null       |
+
+* `direct_chat_id` references `direct_chats`
+* `author_id` references `users`
 
 ## `custom_emotes` (bonus)
 
