@@ -50,13 +50,13 @@
 |  `creator_id` |   bigint  |        not null       |
 |  `server_id`  |   bigint  |        not null       |
 |     `type`    |   string  |        not null       |
-|    `socket`   |    ???    |        not null       |
 |  `created_at` |  datetime |        not null       |
 |  `updated_at` |  datetime |        not null       |
 
 * `creator_id` references `users`
 * `server_id` references `servers`
 * has_many messages
+* has_one socket
 * belongs_to server
 * belongs_to creator
 
@@ -144,13 +144,13 @@
 |     `id`     |   bigint  | not null, primary key |
 |  `user1_id`  |   bigint  |   not null, indexed   |
 |  `user2_id`  |   bigint  |   not null, indexed   |
-|   `socket`   |    ???    |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
 * `user1_id` references `users`
 * `user2_id` references `users`
 * index on [:user1_id, :user2_id], unique: true
+* has_one socket
 
 ## `direct_chat_messages` (might become a column of messages - type: direct)
 
@@ -165,6 +165,19 @@
 
 * `direct_chat_id` references `direct_chats`
 * `author_id` references `users`
+
+## `sockets`
+
+|   column name  | data type |        details        |
+|:--------------:|:---------:|:---------------------:|
+|      `id`      |   bigint  | not null, primary key |
+|    `socket`    |    ???    |    not null, unique   |
+|    `chat_id`   |   bigint  |        not null       |
+| `chat_id_type` |   string  |        not null       |
+|  `created_at`  |  datetime |        not null       |
+|  `updated_at`  |  datetime |        not null       |
+
+* `chat_id` references `direct_chats` or `channels`
 
 ## `custom_emotes` (bonus)
 
