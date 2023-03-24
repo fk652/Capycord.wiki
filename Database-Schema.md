@@ -12,6 +12,7 @@
 | `set_online_status` |   string  |                           |
 |     `created_at`    |  datetime |          not null         |
 |     `updated_at`    |  datetime |          not null         |
+|`profile_picture_url`|   string  |                           |
 
 * index on username, unique: true
 * index on email, unique: true
@@ -33,6 +34,7 @@
 |   `owner_id`  |   bigint  |        not null       |
 |  `created_at` |  datetime |        not null       |
 |  `updated_at` |  datetime |        not null       |
+`profile_picture_url`
 
 * `owner_id` references `users`
 * has_many members
@@ -178,6 +180,10 @@
 |  `updated_at`  |  datetime |        not null       |
 
 * `chat_id` references `direct_chats` or `channels`
+
+## `invites`
+
+## `last_seen_messages`
 
 ## `custom_emotes` (bonus)
 
