@@ -28,4 +28,4 @@
 # Bonus Features
 
 ## 7. Voice Chat
-## 8. Live Streams
+## 8. Reactions and Custom Emojis
