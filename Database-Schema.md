@@ -8,6 +8,8 @@
 
 ## `messages`
 
+## `message reactions`
+
 ## `server managers`
 
 ## `server members`
