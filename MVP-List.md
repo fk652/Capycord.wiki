@@ -27,5 +27,7 @@
 
 # Bonus Features
 
-## 7. Voice Chat
+## 7. Voice/Video Chat
+* Users can voice and video chat with each other
 ## 8. Reactions and Custom Emojis
+* Users can react to messages with emojis, and can have custom emojis
