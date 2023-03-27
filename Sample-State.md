@@ -3,7 +3,10 @@
 ```javascript
 {
   entities: {
-    
+    user: {
+      id: 102,
+      
+    }
   }
 }
 ```
