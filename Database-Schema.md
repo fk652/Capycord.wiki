@@ -20,9 +20,9 @@
 * has_many servers
 * has_many messages
 * has_many message_reactions
-* has_many direct_messages
-* has_many direct_messages
-* belongs_to server
+* has_many chats
+* has_many memberships
+* has_many friendships
 
 ## `servers`
 
@@ -51,12 +51,14 @@
 | `description` |   string  |        not null       |
 |  `creator_id` |   bigint  |        not null       |
 |  `server_id`  |   bigint  |        not null       |
+|  `socket_id`  |   bigint  |        not null       |
 |     `type`    |   string  |        not null       |
 |  `created_at` |  datetime |        not null       |
 |  `updated_at` |  datetime |        not null       |
 
 * `creator_id` references `users`
 * `server_id` references `servers`
+* `socket_id` references `sockets`
 * has_many messages
 * has_one socket
 * belongs_to server
@@ -70,15 +72,16 @@
 |    `name`    |   string  |        not null       |
 |   `message`  |   string  |        not null       |
 |  `author_id` |   bigint  |        not null       |
-| `channel_id` |   bigint  |        not null       |
+|   `chat_id`  |   bigint  |        not null       |
+|  `chat_type` |   string  |        not null       |
 |   `status`   |   string  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
 * `author_id` references `users`
-* `channel_id` references `channels`
+* `chat_id` references `channels` or `chat`
 * has_many reactions
-* belongs_to channel
+* belongs_to chat
 * belongs_to author
 
 ## `server_managers`
@@ -95,18 +98,19 @@
 * `server_id` references `servers`
 * `moderator_id` references `users`
 
-## `server_members`
+## `membership`
 
 |  column name | data type |        details        |
 |:------------:|:---------:|:---------------------:|
 |     `id`     |   bigint  | not null, primary key |
-|  `server_id` |   bigint  |        not null       |
+|  `chat_id`   |   bigint  |        not null       |
+|  `chat_type` |   string  |        not null       |
 |  `member_id` |   bigint  |        not null       |
 |   `status`   |   string  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
-* `server_id` references `servers`
+* `chat_id` references `servers` or `chats`
 * `member_id` references `users`
 
 ## `friends`
@@ -116,6 +120,7 @@
 |     `id`     |   bigint  | not null, primary key |
 |   `user1_id` |   bigint  |   not null, indexed   |
 |   `user2_id` |   bigint  |   not null, indexed   |
+|   `status`   |   string  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
@@ -123,34 +128,17 @@
 * `user2_id` references `users`
 * index on [:user1_id, :user2_id], unique: true
 
-## `direct_chats` (might become a column of server/channel - type: direct)
+## `chats`
 
 |  column name | data type |        details        |
 |:------------:|:---------:|:---------------------:|
 |     `id`     |   bigint  | not null, primary key |
-|  `user1_id`  |   bigint  |   not null, indexed   |
-|  `user2_id`  |   bigint  |   not null, indexed   |
+| `socket_id`  |   bigint  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
-* `user1_id` references `users`
-* `user2_id` references `users`
-* index on [:user1_id, :user2_id], unique: true
+* `socket_id` references `sockets`
 * has_one socket
-
-## `direct_chat_messages` (might become a column of messages - type: direct)
-
-|    column name   | data type |        details        |
-|:----------------:|:---------:|:---------------------:|
-|       `id`       |   bigint  | not null, primary key |
-| `direct_chat_id` |   bigint  |        not null       |
-|    `author_id`   |   bigint  |        not null       |
-|     `message`    |   string  |        not null       |
-|   `created_at`   |  datetime |        not null       |
-|   `updated_at`   |  datetime |        not null       |
-
-* `direct_chat_id` references `direct_chats`
-* `author_id` references `users`
 
 ## `sockets`
 
@@ -158,16 +146,28 @@
 |:--------------:|:---------:|:---------------------:|
 |      `id`      |   bigint  | not null, primary key |
 |    `socket`    |    ???    |    not null, unique   |
-|    `chat_id`   |   bigint  |        not null       |
-| `chat_id_type` |   string  |        not null       |
 |  `created_at`  |  datetime |        not null       |
 |  `updated_at`  |  datetime |        not null       |
 
-* `chat_id` references `direct_chats` or `channels`
+* belongs_to chat
 
 ## `invites`
+|   column name  | data type |        details        |
+|:--------------:|:---------:|:---------------------:|
+|      `id`      |   bigint  | not null, primary key |
+| `from_user_id` |    ???    |    not null, unique   |
+|  `to_user_id`  |   bigint  |        not null       |
+|   `server_id`  |   string  |        not null       |
+|    `status`    |   string  |        not null       |
+|  `created_at`  |  datetime |        not null       |
+|  `updated_at`  |  datetime |        not null       |
+
+* `from_user_id` references `users`
+* `to_user_id` references `users`
+* `server_id` references `servers`
 
 ## `last_seen_messages`
+
 
 # Bonus
 
@@ -181,6 +181,9 @@
 | `creator_id` |   bigint  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
+
+* `server_id` references `servers`
+* `creator_id` references `users`
 
 ## `message_reactions` 
 
