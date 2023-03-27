@@ -38,7 +38,6 @@
 
 * `owner_id` references `users`
 * has_many members
-* has_many moderators
 * has_many channels
 * belongs_to owner
 
@@ -84,20 +83,6 @@
 * belongs_to chat
 * belongs_to author
 
-## `server_managers`
-
-|   column name  | data type |        details        |
-|:--------------:|:---------:|:---------------------:|
-|      `id`      |   bigint  | not null, primary key |
-|   `server_id`  |   bigint  |        not null       |
-| `moderator_id` |   bigint  |        not null       |
-|   `position`   |   string  |        not null       |
-|  `created_at`  |  datetime |        not null       |
-|  `updated_at`  |  datetime |        not null       |
-
-* `server_id` references `servers`
-* `moderator_id` references `users`
-
 ## `membership`
 
 |  column name | data type |        details        |
@@ -106,7 +91,7 @@
 |  `chat_id`   |   bigint  |        not null       |
 |  `chat_type` |   string  |        not null       |
 |  `member_id` |   bigint  |        not null       |
-|   `status`   |   string  |        not null       |
+|  `position`  |   string  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
@@ -168,6 +153,17 @@
 
 ## `last_seen_messages`
 
+|  column name | data type |        details        |
+|:------------:|:---------:|:---------------------:|
+|     `id`     |   bigint  | not null, primary key |
+|   `user_id`  |    ???    |    not null, unique   |
+|   `chat_id`  |   string  |        not null       |
+|  `chat_type` |   string  |        not null       |
+| `created_at` |  datetime |        not null       |
+|  `last_seen` |  datetime |        not null       |
+
+* `user_id` references `users`
+* `chat_id` references `chats` or `channels`
 
 # Bonus
 
