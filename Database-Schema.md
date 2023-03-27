@@ -106,21 +106,6 @@
 
 * belongs_to chat
 
-## `invites`
-|   column name  | data type |        details        |
-|:--------------:|:---------:|:---------------------:|
-|      `id`      |   bigint  | not null, primary key |
-| `from_user_id` |    ???    |    not null, unique   |
-|  `to_user_id`  |   bigint  |        not null       |
-|   `server_id`  |   string  |        not null       |
-|    `status`    |   string  |        not null       |
-|  `created_at`  |  datetime |        not null       |
-|  `updated_at`  |  datetime |        not null       |
-
-* `from_user_id` references `users`
-* `to_user_id` references `users`
-* `server_id` references `servers`
-
 # Joins Tables
 
 ## `membership`
@@ -152,6 +137,21 @@
 * `user1_id` references `users`
 * `user2_id` references `users`
 * index on [:user1_id, :user2_id], unique: true
+
+## `invites`
+|   column name  | data type |        details        |
+|:--------------:|:---------:|:---------------------:|
+|      `id`      |   bigint  | not null, primary key |
+| `from_user_id` |    ???    |    not null, unique   |
+|  `to_user_id`  |   bigint  |        not null       |
+|   `server_id`  |   string  |        not null       |
+|    `status`    |   string  |        not null       |
+|  `created_at`  |  datetime |        not null       |
+|  `updated_at`  |  datetime |        not null       |
+
+* `from_user_id` references `users`
+* `to_user_id` references `users`
+* `server_id` references `servers`
 
 ## `last_seen_messages`
 
