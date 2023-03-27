@@ -26,15 +26,15 @@
 
 ## `servers`
 
-|  column name  | data type |        details        |
-|:-------------:|:---------:|:---------------------:|
-|      `id`     |   bigint  | not null, primary key |
-|     `name`    |   string  |        not null       |
-| `description` |   string  |        not null       |
-|   `owner_id`  |   bigint  |        not null       |
-|  `created_at` |  datetime |        not null       |
-|  `updated_at` |  datetime |        not null       |
-`profile_picture_url`
+|     column name     | data type |        details        |
+|:-------------------:|:---------:|:---------------------:|
+|       `id`          |   bigint  | not null, primary key |
+|      `name`         |   string  |        not null       |
+|   `description`     |   string  |        not null       |
+|     `owner_id`      |   bigint  |        not null       |
+|    `created_at`     |  datetime |        not null       |
+|    `updated_at`     |  datetime |        not null       |
+|`profile_picture_url`|   string  |                       |
 
 * `owner_id` references `users`
 * has_many members
