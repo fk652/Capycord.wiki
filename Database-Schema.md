@@ -117,6 +117,7 @@
 |  `chat_type` |   string  |        not null       |
 |  `member_id` |   bigint  |        not null       |
 |  `position`  |   string  |        not null       |
+|  `nickname`  |   string  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
