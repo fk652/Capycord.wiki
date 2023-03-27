@@ -81,22 +81,6 @@
 * belongs_to channel
 * belongs_to author
 
-## `message_reactions`
-
-|  column name | data type |        details        |
-|:------------:|:---------:|:---------------------:|
-|     `id`     |   bigint  | not null, primary key |
-|    `emote`   |   string  |        not null       |
-| `message_id` |   bigint  |        not null       |
-| `reactor_id` |   bigint  |        not null       |
-| `created_at` |  datetime |        not null       |
-| `updated_at` |  datetime |        not null       |
-
-* `message_id` references `messages`
-* `reactor_id` references `users`
-* belongs_to message
-* belongs_to reactor
-
 ## `server_managers`
 
 |   column name  | data type |        details        |
@@ -185,7 +169,9 @@
 
 ## `last_seen_messages`
 
-## `custom_emotes` (bonus)
+# Bonus
+
+## `custom_emotes`
 
 |  column name | data type |        details        |
 |:------------:|:---------:|:---------------------:|
@@ -195,3 +181,19 @@
 | `creator_id` |   bigint  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
+
+## `message_reactions` 
+
+|  column name | data type |        details        |
+|:------------:|:---------:|:---------------------:|
+|     `id`     |   bigint  | not null, primary key |
+|    `emote`   |   string  |        not null       |
+| `message_id` |   bigint  |        not null       |
+| `reactor_id` |   bigint  |        not null       |
+| `created_at` |  datetime |        not null       |
+| `updated_at` |  datetime |        not null       |
+
+* `message_id` references `messages`
+* `reactor_id` references `users`
+* belongs_to message
+* belongs_to reactor
