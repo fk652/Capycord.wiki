@@ -1,1 +1,9 @@
 # Sample State
+
+```javascript
+{
+  entities: {
+    
+  }
+}
+```
