@@ -108,7 +108,7 @@
 
 # Joins Tables
 
-## `membership`
+## `memberships`
 
 |  column name | data type |        details        |
 |:------------:|:---------:|:---------------------:|
