@@ -35,11 +35,13 @@
 |    `created_at`     |  datetime |        not null       |
 |    `updated_at`     |  datetime |        not null       |
 |`profile_picture_url`|   string  |                       |
+|    `invite_link`    |   string  |    not null, unique   |
 
 * `owner_id` references `users`
 * has_many members
 * has_many channels
 * belongs_to owner
+* index on `invite_link`, unique: true
 
 ## `channels`
 
