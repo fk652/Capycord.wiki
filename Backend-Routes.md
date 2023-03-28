@@ -42,6 +42,11 @@
 
 ### `invites`
 
-for current user, GET to api/users/:id gives more information such as last seen messages for each channel/chat
+* `POST /api/invites` - create a new invite
+* `UPDATE /api/invites/:id` - update status of an invite (e.g accepted or declined)
+* `DELETE /api/invites/:id` - delete an invite (e.g user cancels a friend request)
+
+for current user, GET to api/users/:id gives more information such as last seen messages for each channel/chat, and invites
+  might also be given during login/signup
 chat_id and chat_type given internally when submitting a new message from a channel or chat
 server_id given internally when submitting the channel form from a server
