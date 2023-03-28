@@ -1,7 +1,6 @@
 # Sample State
 
 ```javascript
-const sample = 
 {
   entities: {
     session: {
