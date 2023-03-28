@@ -68,7 +68,6 @@
 |  column name | data type |        details        |
 |:------------:|:---------:|:---------------------:|
 |     `id`     |   bigint  | not null, primary key |
-|    `name`    |   string  |        not null       |
 |   `message`  |   string  |        not null       |
 |  `author_id` |   bigint  |        not null       |
 |   `chat_id`  |   bigint  |        not null       |
