@@ -100,7 +100,7 @@
 |   column name  | data type |        details        |
 |:--------------:|:---------:|:---------------------:|
 |      `id`      |   bigint  | not null, primary key |
-|    `socket`    |    ???    |    not null, unique   |
+|  `socket_url`  |   string  |    not null, unique   |
 |  `created_at`  |  datetime |        not null       |
 |  `updated_at`  |  datetime |        not null       |
 
