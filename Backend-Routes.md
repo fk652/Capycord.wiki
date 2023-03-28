@@ -7,7 +7,7 @@
 ### `users`
 
 * `POST /api/users` - sign up
-* `GET /api/users/:id` - look up the profile information of a user
+* `GET /api/users/:id` - look up the profile information, memberships, and friendships of a user
 
 ### `session`
 
@@ -17,6 +17,25 @@
 
 ### `servers`
 
-*
+* `POST /api/servers` - create a new server
+* `GET /api/servers/:id` - get information, channels, members, and messages for a server
+* `PUT /api/servers/:id` - update information of a server (e.g description or profile image)
+* `DELETE /api/servers/:id` - delete a server
 
-### `memberships`
+### `channels`
+
+* `POST /api/channels` - create a channel for a server
+* `DELETE /api/channels/:id` - delete a channel for a server
+* `PUT /api/channels/:id` - update the information of a channel (e.g description or name)
+
+### `messages`
+
+* `POST /api/messages` - create a new message
+* `DELETE /api/messages/:id` - delete a message
+* `PUT /api/messages/:id` - editing a message
+
+
+
+
+chat_id and chat_type given internally when submitting a new message from a channel or chat
+server_id given internally when submitting the channel form from a server
