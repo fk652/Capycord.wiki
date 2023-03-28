@@ -4,19 +4,19 @@
 
 ## API Endpoints
 
-### ```users```
+### `users`
 
-* ```POST /api/users``` - sign up
-* ```GET /api/users/:id``` - look up the profile information of a user
+* `POST /api/users` - sign up
+* `GET /api/users/:id` - look up the profile information of a user
 
-### ```session```
+### `session`
 
-* ```GET /api/session``` - restore session
-* ```POST /api/session``` - log in
-* ```DELETE /api/session``` - log out
+* `GET /api/session` - restore session
+* `POST /api/session` - log in
+* `DELETE /api/session` - log out
 
-### ```servers```
+### `servers`
 
 *
 
-### ```memberships```
+### `memberships`
