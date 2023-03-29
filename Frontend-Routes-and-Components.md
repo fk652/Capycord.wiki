@@ -15,6 +15,7 @@
   * `friendList`
     * `friendListItem`
       * `userIcon`
+  * `currentUserDisplay`
 * `/server/:server_id/:channel_id`
   * `serverList`
     * `serverListItem`
@@ -28,9 +29,11 @@
     * `messageItem`
     * `userIcon`
   * `messageTextArea`
+  * `currentUserDisplay`
 * `/chat/:id`
   * `messageList`
     * `messageItem`
     * `userIcon`
   * `messageTextArea`
+  * `currentUserDisplay`
 
