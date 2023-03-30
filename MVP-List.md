@@ -1,3 +1,5 @@
+Capycord is a Discord clone that is primarily a text chat app which allows users to talk to and connect with friends and other communities.
+
 ## 1. Hosting on Render (1 day)
 ## 2. User Authentication (1 day)
 * Users can sign up.
@@ -24,6 +26,7 @@
 ## 6. Live Chat (2-3 days)
 * Users can send and receive messages in real time on server channels.
 * Users can send and receive messages in real time to other users.
+## 7. Production README (1 day)
 
 # Bonus Features
 
