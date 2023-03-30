@@ -23,6 +23,7 @@
 * has_many chats
 * has_many memberships
 * has_many friendships
+* has_many mentions
 
 ## `servers`
 
@@ -164,10 +165,24 @@
 |   `chat_id`  |   string  |     not null, foreign key     |
 |  `chat_type` |   string  |            not null           |
 | `created_at` |  datetime |            not null           |
-|  `last_seen` |  datetime |            not null           |
+| `updated_at` |  datetime |            not null           |
 
 * `user_id` references `users`
 * `chat_id` references `chats` or `channels`
+* `updated_at` used as last seen datetime
+
+## `mention_notifications` (might replace last seen messages)
+|  column name | data type |             details           |
+|:------------:|:---------:|:-----------------------------:|
+|     `id`     |   bigint  |     not null, primary key     |
+|   `user_id`  |   bigint  |     not null, foreign key     |
+| `message_id` |   bigint  |     not null, foreign key     |
+| `read_status`|  boolean  |            not null           |
+| `created_at` |  datetime |            not null           |
+| `updated_at` |  datetime |            not null           |
+
+* `user_id` references `users`
+* `message_id` references `messages`
 
 # Bonus
 
