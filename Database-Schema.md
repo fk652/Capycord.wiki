@@ -31,7 +31,7 @@
 |       `id`          |   bigint  | not null, primary key |
 |      `name`         |   string  |        not null       |
 |   `description`     |   string  |        not null       |
-|     `owner_id`      |   bigint  |        not null       |
+|     `owner_id`      |   bigint  | not null, foreign key |
 |    `created_at`     |  datetime |        not null       |
 |    `updated_at`     |  datetime |        not null       |
 |`profile_picture_url`|   string  |                       |
@@ -50,9 +50,9 @@
 |      `id`     |   bigint  | not null, primary key |
 |     `name`    |   string  |        not null       |
 | `description` |   string  |        not null       |
-|  `creator_id` |   bigint  |        not null       |
-|  `server_id`  |   bigint  |        not null       |
-|  `socket_id`  |   bigint  |        not null       |
+|  `creator_id` |   bigint  | not null, foreign key |
+|  `server_id`  |   bigint  | not null, foreign key |
+|  `socket_id`  |   bigint  | not null, foreign key |
 |     `type`    |   string  |        not null       |
 |  `created_at` |  datetime |        not null       |
 |  `updated_at` |  datetime |        not null       |
@@ -71,8 +71,8 @@
 |:------------:|:---------:|:---------------------:|
 |     `id`     |   bigint  | not null, primary key |
 |   `message`  |   string  |        not null       |
-|  `author_id` |   bigint  |        not null       |
-|   `chat_id`  |   bigint  |        not null       |
+|  `author_id` |   bigint  | not null, foreign key |
+|   `chat_id`  |   bigint  | not null, foreign key |
 |  `chat_type` |   string  |        not null       |
 |   `status`   |   string  |        not null       |
 | `created_at` |  datetime |        not null       |
@@ -89,7 +89,7 @@
 |  column name | data type |        details        |
 |:------------:|:---------:|:---------------------:|
 |     `id`     |   bigint  | not null, primary key |
-| `socket_id`  |   bigint  |        not null       |
+| `socket_id`  |   bigint  | not null, foreign key |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
@@ -114,9 +114,9 @@
 |  column name | data type |        details        |
 |:------------:|:---------:|:---------------------:|
 |     `id`     |   bigint  | not null, primary key |
-|  `chat_id`   |   bigint  |        not null       |
+|  `chat_id`   |   bigint  | not null, foreign key |
 |  `chat_type` |   string  |        not null       |
-|  `member_id` |   bigint  |        not null       |
+|  `member_id` |   bigint  | not null, foreign key |
 |  `position`  |   string  |        not null       |
 |  `nickname`  |   string  |        not null       |
 | `created_at` |  datetime |        not null       |
@@ -127,29 +127,29 @@
 
 ## `friends`
 
-|  column name | data type |        details        |
-|:------------:|:---------:|:---------------------:|
-|     `id`     |   bigint  | not null, primary key |
-|   `user1_id` |   bigint  |   not null, indexed   |
-|   `user2_id` |   bigint  |   not null, indexed   |
-|   `status`   |   string  |        not null       |
-| `created_at` |  datetime |        not null       |
-| `updated_at` |  datetime |        not null       |
+|  column name | data type |             details            |
+|:------------:|:---------:|:------------------------------:|
+|     `id`     |   bigint  |      not null, primary key     |
+|   `user1_id` |   bigint  | not null, indexed, foreign key |
+|   `user2_id` |   bigint  | not null, indexed, foreign key |
+|   `status`   |   string  |            not null            |
+| `created_at` |  datetime |            not null            |
+| `updated_at` |  datetime |            not null            |
 
 * `user1_id` references `users`
 * `user2_id` references `users`
 * index on [:user1_id, :user2_id], unique: true
 
 ## `invites`
-|   column name  | data type |        details        |
-|:--------------:|:---------:|:---------------------:|
-|      `id`      |   bigint  | not null, primary key |
-| `from_user_id` |    ???    |    not null, unique   |
-|  `to_user_id`  |   bigint  |        not null       |
-|   `server_id`  |   string  |        not null       |
-|    `status`    |   string  |        not null       |
-|  `created_at`  |  datetime |        not null       |
-|  `updated_at`  |  datetime |        not null       |
+|   column name  | data type |             details           |
+|:--------------:|:---------:|:-----------------------------:|
+|      `id`      |   bigint  |     not null, primary key     |
+| `from_user_id` |    ???    | not null, unique, foreign key |
+|  `to_user_id`  |   bigint  |     not null, foreign key     |
+|   `server_id`  |   string  |     not null, foreign key     |
+|    `status`    |   string  |            not null           |
+|  `created_at`  |  datetime |            not null           |
+|  `updated_at`  |  datetime |            not null           |
 
 * `from_user_id` references `users`
 * `to_user_id` references `users`
@@ -157,14 +157,14 @@
 
 ## `last_seen_messages`
 
-|  column name | data type |        details        |
-|:------------:|:---------:|:---------------------:|
-|     `id`     |   bigint  | not null, primary key |
-|   `user_id`  |    ???    |    not null, unique   |
-|   `chat_id`  |   string  |        not null       |
-|  `chat_type` |   string  |        not null       |
-| `created_at` |  datetime |        not null       |
-|  `last_seen` |  datetime |        not null       |
+|  column name | data type |             details           |
+|:------------:|:---------:|:-----------------------------:|
+|     `id`     |   bigint  |     not null, primary key     |
+|   `user_id`  |    ???    | not null, unique, foreign key |
+|   `chat_id`  |   string  |     not null, foreign key     |
+|  `chat_type` |   string  |            not null           |
+| `created_at` |  datetime |            not null           |
+|  `last_seen` |  datetime |            not null           |
 
 * `user_id` references `users`
 * `chat_id` references `chats` or `channels`
@@ -177,8 +177,8 @@
 |:------------:|:---------:|:---------------------:|
 |     `id`     |   bigint  | not null, primary key |
 |  `emote_url` |   string  |        not null       |
-|  `server_id` |   bigint  |        not null       |
-| `creator_id` |   bigint  |        not null       |
+|  `server_id` |   bigint  | not null, foreign key |
+| `creator_id` |   bigint  | not null, foreign key |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
@@ -192,7 +192,7 @@
 |     `id`     |   bigint  | not null, primary key |
 |    `emote`   |   string  |        not null       |
 | `message_id` |   bigint  |        not null       |
-| `reactor_id` |   bigint  |        not null       |
+| `reactor_id` |   bigint  | not null, foreign key |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
