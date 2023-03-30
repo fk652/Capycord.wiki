@@ -2,10 +2,17 @@
 
 ```javascript
 {
+  session: {
+    currentUserId: 1
+  },
+  errors: {
+    status: "",
+    messages: []
+  },
+  ui: {
+    classType: ""
+  },
   entities: {
-    session: {
-      currentUserId: 1
-    },
     servers: {
       1: {
         id: 1,
