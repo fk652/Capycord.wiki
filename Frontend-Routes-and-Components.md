@@ -16,7 +16,7 @@
     * `friendListItem`
       * `userIcon`
   * `currentUserDisplay`
-* `/server/:server_id/:channel_id`
+* `/server/:serverId/:channelId`
   * `serverList`
     * `serverListItem`
   * `channelList`
