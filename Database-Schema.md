@@ -156,7 +156,7 @@
 * `to_user_id` references `users`
 * `server_id` references `servers`
 
-## `last_seen_messages`
+## `last_seen_messages` (might become a column in memberships, using updated_at)
 
 |  column name | data type |             details           |
 |:------------:|:---------:|:-----------------------------:|
