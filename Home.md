@@ -2,7 +2,7 @@ Welcome to the Capycord wiki!
 
 # Capycord Design Documents
 
-[Live Link]() (to be added later)
+[Live Link](https://capycord.onrender.com)
 
 * [MVP List](MVP-List)
 * [Schema](Database-Schema)
