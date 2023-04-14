@@ -3,153 +3,150 @@
 ```javascript
 {
   session: {
-    currentUserId: 1
+    user: {
+      id: 1,
+      email: "capybara@gmail.com",
+      username: "SSJ Capy#6474",
+      customStatus: "CAPYBARA OVER 9000 💢",
+      onlineStatus: "Idle",
+      createdAt: "2023-04-14T01:31:59.177Z",
+      profilePictureUrl: "https://cdn.drawception.com/images/panels/2017/5-4/wR4kkj9B1j-2.png"
+    }
+  },
   },
   errors: {
     status: "",
     messages: []
   },
   ui: {
-    classType: ""
+    addFriendResult: false,
+    friendSearch: false,
+    homePageLoad: false,
+    newChannel: null,
+    newServer: null,
+    resetMessageBox: true,
+    selectedFriendNavTab: "friends-online",
+    selectedServer: "home",
+    serverFormType: "start",
+    serverSlide: "expand",
+    setScroll: true,
+    showMembers: false,
+    showServerModal: false
   },
-  entities: {
-    servers: {
-      1: {
-        id: 1,
-        name: "capybara party",
-        description: "CAPYBARA CAPYBARA CAPYBARA",
-        channelIds: [1, 3],
-        memberIds: [1, 2]
-      },
-      7: {
-        id: 7,
-        name: "App Academy jan21 cohort",
-        description: "hey programmers",
-        channelIds: [2, 4],
-        memberIds: [1, 3]
-      }
+  servers: {
+    1: {
+      id: 1,
+      name: "capybara party",
+      description: "CAPYBARA CAPYBARA CAPYBARA",
+      ownerId: 1,
+      pictureUrl: "example.com/123.jpg"
     },
-    channels: {
-      1: {
-        id: 1,
-        name: 'general',
-        description: 'talk about anything',
-        socketId: 1,
-        messageIds: [5]
-      },
-      2: {
-        id: 2,
-        name: 'questions',
-        description: 'ask questions here',
-        socketId: 3,
-        messageIds: [1]
-      }, 
-      3: {
-        id: 3,
-        name: 'memes',
-        description: 'post memes here',
-        socketId: 2,
-        messageIds: [3]
-      },
-      4: {
-        id: 4,
-        name: 'announcements',
-        description: 'important announcements here',
-        socketId: 5,
-        messageIds: [2]
-      }
-    },
-    chats: {
-      3: {
-        id: 3,
-        socketId: 4,
-        memberIds: [1, 2],
-        messageIds: [4]
-      }
-    },
-    messages: {
-      1: {
-        id: 1,
-        message: "hello world",
-        authorId: 1,
-        createdAt: "03-27-21 00:10:30",
-        updatedAt: "03-27-21 00:10:30"
-      },
-      2: {
-        id: 2,
-        message: "party time",
-        authorId: 2,
-        createdAt: "04-27-21 02:10:30",
-        updatedAt: "04-27-21 02:10:30"
-      }, 
-      3: {
-        id: 3,
-        message: "hey",
-        authorId: 2,
-        createdAt: "05-27-21 10:10:30",
-        updatedAt: "05-27-21 11:10:30"
-      },
-      4: {
-        id: 4,
-        message: "listen",
-        authorId: 3,
-        createdAt: "06-27-21 00:10:30",
-        updatedAt: "06-28-21 11:10:30"
-      },
-      5: {
-        id: 5,
-        message: "lorem ipsum",
-        authorId: 3,
-        createdAt: "07-27-21 00:10:30",
-        updatedAt: "07-27-21 00:10:30"
-      }
-    },
-    sockets: {
-      1: {
-        id: 1,
-        socketUrl: "xyz:3001"
-      },
-      2: {
-        id: 2,
-        socketUrl: "xyz:3002"
-      }, 
-      3: {
-        id: 3,
-        socketUrl: "xyz:3003"
-      },
-      4: {
-        id: 4,
-        socketUrl: "xyz:3004"
-      },
-      5: {
-        id: 5,
-        socketUrl: "xyz:3005"
-      }
-    },
-    friendIds: [2],
-    users: {
-      1: {
-        id: 1,
-        username: "capybara khan",
-        profilePictureUrl: "https://www.rainforest-alliance.org/wp-content/uploads/2021/06/capybara-square-1.jpg.optimal.jpg"
-      },
-      2: {
-        id: 2,
-        username: "capybaby",
-        profilePictureUrl: "https://images.fineartamerica.com/images-medium-large-5/baby-capybara-m-watson.jpg"
-      },
-      3: {
-        id: 3,
-        username: "SSJ Capy",
-        profilePictureUrl: "https://i.ytimg.com/vi/aqsmwbs9Auc/hqdefault.jpg"
-      }
-    },
-    invites: {
-      12: {
-        fromUserId: 3,
-        serverId: 2
-      }
+    7: {
+      id: 7,
+      name: "App Academy jan21 cohort",
+      description: "hey programmers",
+      ownerId: 2,
+      pictureUrl: "example.com/123.jpg"
     }
+  },
+  channels: {
+    1: {
+      id: 1,
+      name: "general",
+      channelType: "text",
+      description: null,
+      first: true
+    },
+    2: {
+      id: 2,
+      name: "general",
+      channelType: "questions",
+      description: "ask questions here",
+      first: true
+    }
+  },
+  messages: {
+    1: {
+      id: 1,
+      body: "hello world",
+      authorId: 1,
+      status: "original",
+      createdAt: "03-27-21 00:10:30",
+      updatedAt: "03-27-21 00:10:30"
+    },
+    2: {
+      id: 2,
+      body: "party time",
+      authorId: 2,
+      status: "hidden",
+      createdAt: "04-27-21 02:10:30",
+      updatedAt: "04-27-21 02:10:30"
+    }, 
+    3: {
+      id: 3,
+      body: "hey",
+      authorId: 2,
+      status: "original",
+      createdAt: "05-27-21 10:10:30",
+      updatedAt: "05-27-21 11:10:30"
+    },
+    4: {
+      id: 4,
+      body: "listen",
+      authorId: 3,
+      status: "edited",
+      createdAt: "06-27-21 00:10:30",
+      updatedAt: "06-28-21 11:10:30"
+    },
+    5: {
+      id: 5,
+      body: "lorem ipsum",
+      authorId: 3,
+      status: "hidden",
+      createdAt: "07-27-21 00:10:30",
+      updatedAt: "07-27-21 00:10:30"
+    }
+  },
+  members: {
+    1: {
+        id: 1,
+        username: "SSJ Capy#6474",
+        customStatus: "CAPYBARA OVER 9000 💢",
+        profilePictureUrl: "https://cdn.drawception.com/images/panels/2017/5-4/wR4kkj9B1j-2.png",
+        position: "owner",
+        nickname: null,
+        onlineStatus: "Idle"
+    },
+    2: {
+        id: 2,
+        username: "Capybaby#5767",
+        customStatus: "CAPYBARA CAPYBARA CAPYBARA 🦫",
+        profilePictureUrl: "https://i.pinimg.com/564x/66/6e/ec/666eecdd082565ca44425c681113ee0f.jpg",
+        position: "member",
+        nickname: null,
+        onlineStatus: "Offline"
+    }
+  },
+  friendRequests: {
+      sent: {},
+      received: {
+          13: {
+              requestId: 13,
+              userId: 2,
+              username: "Capybaby#5767",
+              profilePictureUrl: "https://i.pinimg.com/564x/66/6e/ec/666eecdd082565ca44425c681113ee0f.jpg"
+          }
+      }
+  },
+  friends: {
+      15: {
+          friendshipId: 15,
+          userId: 17,
+          username: "Sean#6406",
+          customStatus: "bruh 🦫",
+          profilePictureUrl: "https://i.pinimg.com/originals/1b/bc/9c/1bbc9c249cfcf9bf40a49ae1575da3fb.jpg",
+          onlineStatus: "Offline"
+      }
   }
 }
 ```
