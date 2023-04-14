@@ -13,7 +13,6 @@
       profilePictureUrl: "https://cdn.drawception.com/images/panels/2017/5-4/wR4kkj9B1j-2.png"
     }
   },
-  },
   errors: {
     status: "",
     messages: []
