@@ -13,12 +13,12 @@
     * `Conversations`
     * `CurrentUserDisplay`
   * `FriendsDisplay`
-    * FriendsNavBar
-    * FriendsAdd
-    * FriendsAll
-    * FriendsBlocked
-    * FriendsOnline
-    * FriendsPending
+    * `FriendsNavBar`
+    * `FriendsAdd`
+    * `FriendsAll`
+    * `FriendsBlocked`
+    * `FriendsOnline`
+    * `FriendsPending`
 * `/server/:serverId`
 * `/server/:serverId/:channelId`
   * `ServerBar`
