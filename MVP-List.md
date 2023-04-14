@@ -12,25 +12,29 @@ Capycord is a Discord clone that is primarily a text chat app which allows users
 * Users can manage their own servers.
 * Users can invite other people to join their servers.
 * Users can leave a server.
-* Users can create channels within their own servers.
 ## 4. Friends List (1-2 days)
 * Users can add each other as friends.
 * Users can see online presence of their friends.
 * Users can block or remove friends.
+* Users can manage sent and incoming friend requests
 ## 5. Notifications (1-2 days)
 * Users get notifications and see notifications for: 
-    - server invites.
+    - when a friend or server member online status is updated.
     - friend requests.
-    - new messages in direct messages.
-    - new messages in servers.
+    - new messages in channels.
+    - new friends and members
+    - deleting friends and requests.
 ## 6. Live Chat (2-3 days)
 * Users can send and receive messages in real time on server channels.
 * Users can send and receive messages in real time to other users.
+* Users can delete and update messages, and broadcasts changes to everyone who can see
 ## 7. Production README (1 day)
 
 # Bonus Features
 
-## 7. Voice/Video Chat
-* Users can voice and video chat with each other
-## 8. Reactions and Custom Emojis
-* Users can react to messages with emojis, and can have custom emojis
+## 7. Direct Messaging
+* Users can chat with each other privately
+* Users can chat with friends and non friends
+* Users can create and delete a direct message chat
+## 8. Channels
+* Users can create, update, and delete channels for servers they manage
