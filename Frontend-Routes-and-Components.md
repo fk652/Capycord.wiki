@@ -3,37 +3,35 @@
 * `/`
   * `splash`
 * `/login`
+  * `LoginFormPage`
 * `/signup`
+  * `SignupFormPage`
 * `/home`
-  * `serverList`
-    * `serverListItem`
-  * `chatList`
-    * `chatListItem`
-  * `friendsNavbar`
-    * `requestList`
-      * `requestListItem`
-  * `friendList`
-    * `friendListItem`
-      * `userIcon`
-  * `currentUserDisplay`
+  * `ServerBar`
+    * `ServerLisIcon`
+  * `HomeSideBar`
+    * `Conversations`
+    * `CurrentUserDisplay`
+  * `FriendsDisplay`
+    * FriendsNavBar
+    * FriendsAdd
+    * FriendsAll
+    * FriendsBlocked
+    * FriendsOnline
+    * FriendsPending
+* `/server/:serverId`
 * `/server/:serverId/:channelId`
-  * `serverList`
-    * `serverListItem`
-  * `channelList`
-    * `channelListItem`
-  * `serverMenuDropdown`
-  * `serverNavbar`
-    * `memberList`
-      * `userIcon`
-  * `messageList`
-    * `messageItem`
-    * `userIcon`
-  * `messageTextArea`
-  * `currentUserDisplay`
-* `/chat/:id`
-  * `messageList`
-    * `messageItem`
-    * `userIcon`
-  * `messageTextArea`
-  * `currentUserDisplay`
+  * `ServerBar`
+    * `ServerListItem`
+  * `HomeSideBar`
+    * `ChannelList`
+      * `ChannelListItem`
+    * `CurrentUserMenu`
+  * `MessageDisplay`
+    * `MessageNavBar`
+    * `MemberList`
+      * `MemberListItem`
+    * `MessageList`
+      * `MessageListItem`
+  
 
