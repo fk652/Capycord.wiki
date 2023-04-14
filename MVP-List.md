@@ -1,18 +1,18 @@
 Capycord is a Discord clone that is primarily a text chat app which allows users to talk to and connect with friends and other communities.
 
 ## 1. Hosting on Render (1 day)
-## 2. User Authentication (1 day)
+## 2. User Authentication (2 days)
 * Users can sign up.
 * Users can login.
 * Users can logout.
 * Users can access all features of Capycord when logged in.
-## 3. Servers (2-3 days)
+## 3. Servers (5 days)
 * Users can create their own servers.
 * Users can join other servers.
 * Users can manage their own servers.
 * Users can invite other people to join their servers.
 * Users can leave a server.
-## 4. Friends List (1-2 days)
+## 4. Friends List (5 days)
 * Users can add each other as friends.
 * Users can see online presence of their friends.
 * Users can block or remove friends.
@@ -24,7 +24,7 @@ Capycord is a Discord clone that is primarily a text chat app which allows users
     - new messages in channels.
     - new friends and members
     - deleting friends and requests.
-## 6. Live Chat (2-3 days)
+## 6. Live Chat (1-2 days)
 * Users can send and receive messages in real time on server channels.
 * Users can send and receive messages in real time to other users.
 * Users can delete and update messages, and broadcasts changes to everyone who can see
