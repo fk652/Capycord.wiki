@@ -9,7 +9,8 @@
 ### `users`
 
 * `POST /api/users` - sign up
-* `GET /api/users/:id` - look up the profile information, memberships, and friendships of a user (useful for mutual servers and friendships)
+* `GET /api/users/:id` - see a user's profile
+* `PATCH /api/users/:id` - update a user's profile
 
 ### `session`
 
@@ -19,36 +20,40 @@
 
 ### `servers`
 
+* `GET /api/servers` - get all servers information that current user is a member of
 * `POST /api/servers` - create a new server
-* `GET /api/servers/:id` - get information, channels, sockets, members, and messages for a server
-* `PUT /api/servers/:id` - update information of a server (e.g description or profile image)
+* `PATCH /api/servers/:id` - update server's information (e.g description, name, or profile image)
 * `DELETE /api/servers/:id` - delete a server
 
 ### `channels`
 
-* `POST /api/channels` - create a channel for a server
-* `DELETE /api/channels/:id` - delete a channel for a server
-* `PUT /api/channels/:id` - update the information of a channel (e.g description or name)
+* `GET /api/servers/:server_id/channels` - get all channels information of a server
+* `POST /api/channels` - create a channel
+* `DELETE /api/channels/:id` - delete a channel
+* `PATCH /api/channels/:id` - update the information of a channel (e.g description or name)
 
 ### `messages`
 
+* `GET /api/channels/:channel_id/messages` - get all messages of a channel
 * `POST /api/messages` - create a new message
 * `DELETE /api/messages/:id` - delete a message
 * `PUT /api/messages/:id` - editing a message
 
-### `chats`
+### `memberships`
 
-* `POST /api/chats` - create a new chat
-* `GET /api/chats/:id` - get information, messages, socket for a chat
-* `DELETE /api/chats/:id` - delete a chat
+* `GET /api/servers/:server_id/members` - get all members of a server
+* `POST /api/memberships` - create a new membership
+* `DELETE /api/memberships/:id` - delete a membership
+* `PUT /api/memberships/:id` - editing a membership (e.g position)
 
-### `invites`
+### `friends`
 
-* `POST /api/invites` - create a new invite
-* `UPDATE /api/invites/:id` - update status of an invite (e.g accepted or declined)
-* `DELETE /api/invites/:id` - delete an invite (e.g user cancels a friend request)
+* `GET /api/friends` - get all friends
+* `DELETE /api/friends/:id` - delete a friendship
 
-for current user, GET to api/users/:id gives more information such as last seen messages for each channel/chat, and invites
-  might also be given during login/signup
-chat_id and chat_type given internally when submitting a new message from a channel or chat
-server_id given internally when submitting the channel form from a server
+### `friend_requests`
+
+* `GET /api/friend_requests` - get all sent and incoming friend requests for current user
+* `POST /api/friend_requests` - send a new friend request
+* `DELETE /api/friend_requests/:id` - cancel a sent friend request
+* `PUT /api/friend_requests/:id` - update status of a friend request (e.g accept or ignored)
