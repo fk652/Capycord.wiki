@@ -1,29 +1,30 @@
 # Frontend Routes and Components
 
-* `/`
-  * `splash`
 * `/login`
   * `LoginFormPage`
 * `/signup`
   * `SignupFormPage`
 * `/home`
   * `ServerBar`
-    * `ServerLisIcon`
-  * `HomeSideBar`
+    * `ServerListIcon`
+  * `MainSideBar`
     * `Conversations`
     * `CurrentUserDisplay`
   * `FriendsDisplay`
     * `FriendsNavBar`
     * `FriendsAdd`
-    * `FriendsAll`
     * `FriendsBlocked`
+    * `FriendsAll`
+      * `FriendListItem`
     * `FriendsOnline`
+      * `FriendListItem`
     * `FriendsPending`
+      * `FriendListItem`
 * `/server/:serverId`
 * `/server/:serverId/:channelId`
   * `ServerBar`
     * `ServerListItem`
-  * `HomeSideBar`
+  * `MainSideBar`
     * `ChannelList`
       * `ChannelListItem`
     * `CurrentUserMenu`
@@ -33,5 +34,3 @@
       * `MemberListItem`
     * `MessageList`
       * `MessageListItem`
-  
-
