@@ -44,6 +44,7 @@
 |     `owner_id`      |   bigint  | not null, foreign key |
 |     `picture_url`   |   string  |                       |
 |    `invite_link`    |   string  |not null, indexed, unique|
+| `first_channel_id`  |  bigint   |                       |
 |    `created_at`     |  datetime |        not null       |
 |    `updated_at`     |  datetime |        not null       |
 
@@ -64,7 +65,6 @@
 | `description` |   string  |        not null       |
 |  `server_id`  |   bigint  | not null, foreign key |
 | `channel_type`|   string  |        not null       |
-| `first`       |  boolean  |not null, default: false|
 |  `created_at` |  datetime |        not null       |
 |  `updated_at` |  datetime |        not null       |
 
@@ -97,13 +97,14 @@
 |  column name | data type |        details        |
 |:------------:|:---------:|:---------------------:|
 |     `id`     |   bigint  | not null, primary key |
-|  `server_id` |   bigint  | not null, foreign key |
-|  `member_id` |   bigint  | not null, foreign key |
+|  `server_id` |   bigint  | not null, indexed, foreign key |
+|  `member_id` |   bigint  | not null, indexed, foreign key |
 |  `position`  |   string  |        not null       |
 |  `nickname`  |   string  |        not null       |
 | `created_at` |  datetime |        not null       |
 | `updated_at` |  datetime |        not null       |
 
+* index on [`server_id`, `member_id`], unique: true
 * `chat_id` references `servers` or `chats`
 * `member_id` references `users`
 * belongs_to member
