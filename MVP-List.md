@@ -34,7 +34,7 @@ Capycord is a Discord clone that is primarily a text chat app which allows users
 
 ## 8. Channels
 * Users can create, update, and delete channels for servers they manage
-## 9. Direct Messaging
+## 9. Direct Messaging (not implemented)
 * Users can chat with each other privately
 * Users can chat with friends and non friends
 * Users can create and delete a direct message chat
